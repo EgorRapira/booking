@@ -1,0 +1,23 @@
+/**
+ * PriceDisplay styles
+ * Tokens consumed: --font-size-*, --font-weight-*, --color-text-*
+ */
+
+.root {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  // Inherits font-size from parent so callers can scale via className
+}
+
+.period {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+}

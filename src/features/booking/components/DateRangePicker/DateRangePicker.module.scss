@@ -1,0 +1,328 @@
+/**
+ * DateRangePicker styles
+ * Tokens: --color-primary-*, --color-success-*, --color-neutral-*,
+ *   --color-text-*, --space-*, --radius-*, --font-size-*, --shadow-lg
+ */
+
+// ── Root / trigger ────────────────────────────────────────────────────────────
+
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-base);
+
+  &:hover {
+    border-color: var(--color-primary-500);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.triggerIcon {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-base);
+}
+
+.chevron--up {
+  transform: rotate(180deg);
+}
+
+// ── Calendar inner (shared between dropdown + dialog) ─────────────────────────
+
+.calendarInner {
+  padding: var(--space-4);
+}
+
+.months {
+  display: flex;
+  gap: var(--space-6);
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+.monthDivider {
+  width: 1px;
+  background-color: var(--color-border);
+  flex-shrink: 0;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+// ── Month ─────────────────────────────────────────────────────────────────────
+
+.month {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.monthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.monthLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  flex: 1;
+  text-align: center;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-lg);
+  font-family: inherit;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color var(--transition-fast);
+
+  &:hover {
+    background-color: var(--color-neutral-100);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+// ── Weekday header ────────────────────────────────────────────────────────────
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+}
+
+.weekday {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  padding: var(--space-1) 0;
+}
+
+// ── Day grid ─────────────────────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+}
+
+// ── Day cell ──────────────────────────────────────────────────────────────────
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: none;
+  background: none;
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  overflow: visible;
+  z-index: 0;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 1px;
+    z-index: 1;
+  }
+}
+
+.dayNumber {
+  position: relative;
+  z-index: 1;
+}
+
+.day--disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.day--today .dayNumber::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-600);
+}
+
+.day--rangeStart,
+.day--rangeEnd {
+  background-color: var(--color-primary-600);
+  color: var(--color-text-on-brand);
+  border-radius: var(--radius-full);
+  z-index: 1;
+
+  &:hover {
+    background-color: var(--color-primary-700);
+    color: var(--color-text-on-brand);
+  }
+}
+
+// Background strip for range (rendered behind the day number)
+.rangeBar {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary-100);
+  border-radius: 0;
+  z-index: -1;
+}
+
+// Round the range bar ends at check-in and check-out
+.day--rangeStart .rangeBar {
+  border-radius: 0 0 0 0; // start of strip — left edge should not be round
+}
+
+.day--rangeEnd .rangeBar {
+  border-radius: 0;
+}
+
+.day--inRange {
+  background-color: var(--color-primary-50);
+  border-radius: 0;
+}
+
+// Hint text below calendar
+.hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+// ── Desktop dropdown ──────────────────────────────────────────────────────────
+
+.dropdown {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-tooltip);
+    min-width: 36rem;
+  }
+}
+
+// ── Mobile dialog ─────────────────────────────────────────────────────────────
+
+.dialog {
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.4);
+  }
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialogTitle {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.dialogClose {
+  background: none;
+  border: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: var(--space-1);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}

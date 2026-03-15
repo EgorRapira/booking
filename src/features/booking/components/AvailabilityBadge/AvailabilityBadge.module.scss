@@ -1,0 +1,41 @@
+/**
+ * AvailabilityBadge styles
+ * Tokens consumed: --color-warning-*, --color-neutral-*, --radius-full,
+ *   --font-size-xs, --font-weight-medium, --line-height-tight
+ */
+
+// Screen-reader-only: used for the AVAILABLE state (no visual chip)
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+// LIMITED — amber
+.badge--limited {
+  background-color: var(--color-warning-100);
+  color: var(--color-warning-800);
+}
+
+// SOLD_OUT — muted neutral
+.badge--soldOut {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+}

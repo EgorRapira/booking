@@ -1,0 +1,253 @@
+/**
+ * GuestSelector styles
+ * Desktop: popover panel. Mobile: bottom-sheet dialog.
+ */
+
+.root {
+  position: relative;
+}
+
+// ── Trigger ───────────────────────────────────────────────────────────────────
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-base);
+
+  &:hover {
+    border-color: var(--color-primary-500);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.triggerIcon {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.triggerLabel {
+  flex: 1;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-base);
+}
+
+.chevron--up {
+  transform: rotate(180deg);
+}
+
+// ── Panel (shared content) ────────────────────────────────────────────────────
+
+.panel {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.rowLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.guestType {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.guestNote {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--font-size-lg);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color var(--transition-fast);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-neutral-100);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+  }
+}
+
+.count {
+  min-width: 1.5rem;
+  text-align: center;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+// Child ages
+.childAges {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.childAgesLabel {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.agesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-2);
+}
+
+.ageLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ageLabelText {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.ageSelect {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.doneBtn {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6);
+  background-color: var(--color-primary-600);
+  color: var(--color-text-on-brand);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  align-self: flex-end;
+  transition: background-color var(--transition-base);
+
+  &:hover {
+    background-color: var(--color-primary-700);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+// ── Desktop popover ───────────────────────────────────────────────────────────
+
+.popover {
+  display: none; // hidden on mobile — dialog handles it
+
+  @media (min-width: 768px) {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 0;
+    min-width: 18rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-tooltip);
+  }
+}
+
+// ── Mobile dialog ─────────────────────────────────────────────────────────────
+
+.dialog {
+  // Native <dialog> resets
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 80vh;
+  overflow-y: auto;
+
+  @media (min-width: 768px) {
+    display: none; // desktop uses popover
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.4);
+  }
+}

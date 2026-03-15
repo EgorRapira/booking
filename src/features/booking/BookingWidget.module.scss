@@ -1,0 +1,180 @@
+/**
+ * BookingWidget layout shell.
+ * Implements the two-column desktop layout and single-column mobile layout.
+ * Step content is unstyled by this file — each step owns its own module.
+ */
+
+// ─── Root grid ────────────────────────────────────────────────────────────────
+
+.root {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  background: var(--surface-subtle, #f5f5f5);
+
+  @media (min-width: 1024px) {
+    // Desktop: step indicator spans full width (row 1),
+    // content + summary side-by-side (row 2)
+    grid-template-columns: 1fr 360px;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+// ─── Step indicator bar (spans full width) ────────────────────────────────────
+
+.stepIndicatorBar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  padding: var(--space-3, 0.75rem) var(--space-6, 1.5rem);
+  background: var(--surface-default, #ffffff);
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+// ─── Content column (step panels) ─────────────────────────────────────────────
+
+.contentColumn {
+  grid-column: 1;
+  grid-row: 2;
+  overflow-y: auto;
+}
+
+// ─── Summary sidebar (desktop only) ───────────────────────────────────────────
+
+.summaryColumn {
+  display: none; // hidden on mobile — BookingHeader's drawer takes over
+
+  @media (min-width: 1024px) {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 0; // sticks below the step indicator bar
+    align-self: start;
+    max-height: 100dvh;
+    overflow-y: auto;
+    border-left: 1px solid var(--border-subtle, #e5e7eb);
+    background: var(--surface-default, #ffffff);
+  }
+}
+
+// ─── Step lazy-load skeleton ──────────────────────────────────────────────────
+
+.stepLoading {
+  padding: var(--space-12, 3rem) var(--space-6, 1.5rem);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--border-subtle, #e5e7eb);
+    border-top-color: var(--color-primary, #2563eb);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+// ─── Session expired banner ───────────────────────────────────────────────────
+
+.sessionExpiredBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  background: var(--color-warning-subtle, #fef3c7);
+  border-bottom: 1px solid var(--color-warning, #f59e0b);
+  color: var(--color-warning-text, #78350f);
+}
+
+.sessionExpiredText {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sessionExpiredDismiss {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: inherit;
+  padding: 0 var(--space-1, 0.25rem);
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    border-radius: 2px;
+  }
+}
+
+// ─── Session warning dialog ───────────────────────────────────────────────────
+
+.sessionDialog {
+  border: none;
+  border-radius: var(--radius-lg, 0.75rem);
+  padding: 0;
+  max-width: 400px;
+  width: calc(100% - 2rem);
+  box-shadow: var(--shadow-xl, 0 20px 40px rgb(0 0 0 / 0.2));
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.4);
+    backdrop-filter: blur(2px);
+  }
+}
+
+.sessionDialogInner {
+  padding: var(--space-6, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+}
+
+.sessionDialogTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #111827);
+}
+
+.sessionDialogBody {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary, #4b5563);
+  line-height: 1.5;
+}
+
+.sessionDialogCta {
+  align-self: flex-end;
+  padding: var(--space-2-5, 0.625rem) var(--space-5, 1.25rem);
+  background: var(--color-primary, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--color-primary-hover, #1d4ed8);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary, #2563eb);
+    outline-offset: 2px;
+  }
+}

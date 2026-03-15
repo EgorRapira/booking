@@ -1,0 +1,65 @@
+/**
+ * SelectRateButton styles.
+ * Default: outlined secondary. Selected: filled brand colour.
+ */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7rem;
+  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  border: 2px solid var(--color-primary, #2563eb);
+  border-radius: var(--radius-md, 0.5rem);
+  background: transparent;
+  color: var(--color-primary, #2563eb);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+
+  &:hover:not([aria-pressed="true"]) {
+    background: var(--color-primary-subtle, #eff6ff);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary, #2563eb);
+    outline-offset: 2px;
+  }
+
+  // ── Touch target ────────────────────────────────────────────────────────────
+  min-height: 44px;
+
+  // ── Selected state ─────────────────────────────────────────────────────────
+
+  &--selected {
+    background: var(--color-success, #16a34a);
+    border-color: var(--color-success, #16a34a);
+    color: #ffffff;
+    cursor: default;
+
+    &:hover {
+      background: var(--color-success, #16a34a);
+    }
+  }
+
+  // ── Disabled state ──────────────────────────────────────────────────────────
+
+  &--disabled,
+  &:disabled {
+    border-color: var(--border-default, #d1d5db);
+    color: var(--color-text-disabled, #9ca3af);
+    background: transparent;
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}

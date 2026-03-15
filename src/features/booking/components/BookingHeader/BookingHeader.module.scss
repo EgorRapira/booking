@@ -1,0 +1,284 @@
+/**
+ * BookingHeader styles
+ *
+ * Mobile:  collapsed handle bar at the bottom of the viewport; tap to expand.
+ * Desktop: sticky sidebar column (layout handled by the parent shell).
+ *
+ * Tokens consumed: --color-surface*, --color-border*, --color-text-*,
+ *   --shadow-md, --space-*, --font-size-*, --font-weight-*, --radius-md,
+ *   --transition-drawer, --sidebar-width
+ */
+
+// ── Root ──────────────────────────────────────────────────────────────────────
+
+.root {
+  // Desktop: full height sidebar
+  @media (min-width: 768px) {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    border-left: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    overflow-y: auto;
+  }
+}
+
+// ── Desktop / Mobile visibility toggles ───────────────────────────────────────
+
+.mobile {
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.desktop {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
+// ── Mobile handle bar ─────────────────────────────────────────────────────────
+
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow-md);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: -2px;
+  }
+}
+
+.handleSummary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.handleRoom {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.handlePrice {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.handleChevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-base);
+}
+
+.handleChevron--up {
+  transform: rotate(180deg);
+}
+
+// ── Collapsible panel (mobile) ────────────────────────────────────────────────
+
+.panel {
+  display: none;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.panel--open {
+  display: block;
+}
+
+// ── Shared content layout ─────────────────────────────────────────────────────
+
+.content {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+// ── Room ──────────────────────────────────────────────────────────────────────
+
+.roomPhoto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+.roomName {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.roomMeta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.placeholder {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-disabled);
+  font-style: italic;
+}
+
+// ── Dates ─────────────────────────────────────────────────────────────────────
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.dateItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.dateLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dateValue {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.nightsNote {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+// ── Rate ──────────────────────────────────────────────────────────────────────
+
+.rateName {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.cancellationBadge {
+  margin-bottom: var(--space-2);
+}
+
+.inclusions {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.inclusion {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+
+  &::before {
+    content: "✓ ";
+    color: var(--color-success-600);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+// ── Extras ────────────────────────────────────────────────────────────────────
+
+.extrasNote {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.extrasList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.extraItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.extraQty {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-disabled);
+}
+
+.extraPrice {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+// ── Total ─────────────────────────────────────────────────────────────────────
+
+.totalSection {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--space-4) 0 0;
+}
+
+.totalLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.totalPrice {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.totalPlaceholder {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-disabled);
+}
